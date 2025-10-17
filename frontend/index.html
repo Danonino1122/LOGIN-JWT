@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 Sistema de Autenticación</h1>
+            <p>Registro y Login con JWT</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab('register')">Registrarse</button>
+            <button class="tab-button" onclick="openTab('login')">Iniciar Sesión</button>
+            <button class="tab-button" onclick="openTab('profile')">Perfil</button>
+        </div>
+
+        <!-- Formulario de Registro -->
+        <div id="register" class="tab-content active">
+            <h2>📝 Registro de Usuario</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="name">Nombre completo:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña:</label>
+                    <input type="password" id="password" name="password" required minlength="6">
+                </div>
+                <button type="submit">Registrarse</button>
+            </form>
+            <div id="registerResult" class="result"></div>
+        </div>
+
+        <!-- Formulario de Login -->
+        <div id="login" class="tab-content">
+            <h2>🔑 Iniciar Sesión</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email:</label>
+                    <input type="email" id="loginEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Contraseña:</label>
+                    <input type="password" id="loginPassword" name="password" required>
+                </div>
+                <button type="submit">Iniciar Sesión</button>
+            </form>
+            <div id="loginResult" class="result"></div>
+        </div>
+
+        <!-- Perfil del Usuario -->
+        <div id="profile" class="tab-content">
+            <h2>👤 Perfil del Usuario</h2>
+            <div id="profileInfo">
+                <p>Inicia sesión para ver tu perfil</p>
+            </div>
+            <button onclick="getProfile()" id="profileBtn">Cargar Perfil</button>
+            <div id="profileResult" class="result"></div>
+        </div>
+
+        <!-- Información para Thunder Client -->
+        <div class="thunder-info">
+            <h3>📋 Datos para Thunder Client</h3>
+            <div id="thunderData">
+                <p>Los tokens y datos aparecerán aquí después de registrar o iniciar sesión</p>
+            </div>
+            <button onclick="copyThunderData()">Copiar para Thunder Client</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
